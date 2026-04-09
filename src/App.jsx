@@ -206,7 +206,7 @@ export default function App(){
     const clean=orgNr.replace(/\D/g,"");
     if(clean.length<6) return;
     try{
-      const r=await fetch(`https://data.bolagsverket.se/api/v1/foretagsinformation?organisationsnummer=${clean}`);
+      const r=await fetch(`/api/bolagsverket?orgNr=${clean}`);
       if(r.ok){
         const d=await r.json();
         const name=d?.foretagsnamn||d?.namn||"";
